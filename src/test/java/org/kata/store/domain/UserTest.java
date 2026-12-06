@@ -44,6 +44,12 @@ class UserTest {
         assertEquals("User creation: Name field cannot be empty", exception.getMessage());
     }
 
+    @Test
+    void shouldRejectNullName(){
+        //Act and Assert
+        assertThrows(IllegalArgumentException.class, () -> new User(1, null, "Perez") );
+    }
+
 }
 
 
