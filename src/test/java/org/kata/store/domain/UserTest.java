@@ -2,6 +2,7 @@ package org.kata.store.domain;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /*
  * TODO: Tests unitarios de User.
@@ -28,6 +29,12 @@ class UserTest {
         assertEquals(1, id);
         assertEquals("Pepe", name);
         assertEquals("Perez", surname);  
+    }
+
+    @Test
+    void shouldRejectEmptyName(){
+        //Act and Assert
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "", "Perez") );
     }
 }
 
