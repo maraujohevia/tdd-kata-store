@@ -15,18 +15,8 @@ public class User {
     private String surname;
 
     public User(int id, String name, String surname){
-        if (name == null){
-            throw new IllegalArgumentException("User creation: Name field cannot be NULL");
-        }
-        if (name.isEmpty()){
-            throw new IllegalArgumentException("User creation: Name field cannot be empty");
-        }
-        if (surname == null){
-            throw new IllegalArgumentException("User creation: Surname field cannot be NULL");
-        }
-        if (surname.isEmpty()){
-            throw new IllegalArgumentException("User creation: Surname field cannot be empty");
-        }
+        validateRequiredField(name, "Name");
+        validateRequiredField(surname, "Surname");
         
         this.id = id;
         this.name = name;
@@ -45,4 +35,14 @@ public class User {
         return surname;
     }
 
+    private static void validateRequiredField(String value, String fieldName){
+        if(value == null){
+            throw new IllegalArgumentException("User creation: " + fieldName +" field cannot be NULL");
+        }
+        if(value.isEmpty()){
+            throw new IllegalArgumentException("User creation: " + fieldName + " field cannot be empty");
+        }
+    }
+
 }
+
