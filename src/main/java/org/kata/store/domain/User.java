@@ -42,6 +42,9 @@ public class User {
         if(value.isEmpty()){
             throw new IllegalArgumentException("User creation: " + fieldName + " field cannot be empty");
         }
+        if(value.isBlank()){
+            throw new IllegalArgumentException("User creation: " + fieldName + " field cannot be blank");
+        }
     }
 
 }
