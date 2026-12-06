@@ -21,9 +21,13 @@ public class User {
         if (name.isEmpty()){
             throw new IllegalArgumentException("User creation: Name field cannot be empty");
         }
-        if (surname.isEmpty()){
-            throw new IllegalArgumentException();
+        if (surname == null){
+            throw new IllegalArgumentException("User creation: Surname field cannot be NULL");
         }
+        if (surname.isEmpty()){
+            throw new IllegalArgumentException("User creation: Surname field cannot be empty");
+        }
+        
         this.id = id;
         this.name = name;
         this.surname = surname;
