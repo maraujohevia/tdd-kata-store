@@ -63,4 +63,25 @@ class UserTest {
         assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", "") );
     }
 
+    @Test
+    void shouldExplainSurnameCannotBeEmpty(){
+        //Act and Assert
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", "") );
+        assertEquals("User creation: Surname field cannot be empty", exception.getMessage());
+    }
+
+    @Test
+    void shouldRejectNullSurname(){
+        //Act and Assert
+        assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", null) );
+    }
+
+    @Test
+    void shouldExplainSurnameCannotBeNull(){
+        //Act and Assert
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", null) );
+        assertEquals("User creation: Surname field cannot be NULL", exception.getMessage());
+    }
+
+
 }
