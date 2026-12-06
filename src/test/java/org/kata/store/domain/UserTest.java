@@ -34,7 +34,7 @@ class UserTest {
     @Test
     void shouldRejectEmptyName(){
         //Act and Assert
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "", "Perez") );
+        assertThrows(IllegalArgumentException.class, () -> new User(1, "", "Perez") );
     }
 }
 
