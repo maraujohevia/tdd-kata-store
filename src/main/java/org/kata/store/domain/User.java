@@ -15,6 +15,9 @@ public class User {
     private String surname;
 
     public User(int id, String name, String surname){
+        if (name == null){
+            throw new IllegalArgumentException();
+        }
         if (name.isEmpty()){
             throw new IllegalArgumentException("User creation: Name field cannot be empty");
         }
