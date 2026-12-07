@@ -1,6 +1,9 @@
 package org.kata.store.domain;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -103,5 +106,14 @@ class OrderTest {
         //Act + Assert
         assertThrows(IllegalStateException.class, ()->order.advanceStatus());
     }
+
+    @ParameterizedTest(name = "{0} is not a valid price")
+    @ValueSource(doubles = {0.0, -1.0, -0.5})
+    void shouldRejectPriceLowerOrEqualThanZero(double price){
+        //Act + Assert
+        assertThrows(IllegalArgumentException.class, () -> new Order(20,1, price));
+    }
+
+
 
 }
