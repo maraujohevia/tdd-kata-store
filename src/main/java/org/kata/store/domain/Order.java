@@ -21,6 +21,9 @@ public class Order {
     private OrderStatus status;
 
     public Order (int id, int userId, double price){
+        if(price <= 0.0){
+            throw new IllegalArgumentException("Price must be greater than zero");
+        }
         this.id = id;
         this.userId = userId;
         this.price = price;
