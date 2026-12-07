@@ -18,7 +18,7 @@ public class Order {
     private int id;
     private int userId;
     private double price;
-    private OrderStatus status = null;
+    private OrderStatus status;
 
     public Order (int id, int userId, double price){
         this.id = id;
@@ -42,5 +42,7 @@ public class Order {
     public OrderStatus getStatus(){
         return status;
     }
+
+    public void advanceStatus(){}
 
 }

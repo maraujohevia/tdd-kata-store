@@ -51,5 +51,17 @@ class OrderTest {
         assertEquals(OrderStatus.DRAFT, orderStatus);
     }
 
+    @Test
+    void shouldMoveFromDraftToProcessed(){
+        //Arrange
+        Order order = new Order(20,1,10.0);
+
+        //Act
+        order.advanceStatus();
+        
+        //Assert
+        assertEquals(OrderStatus.PROCESSED, order.getStatus());
+
+    }
 
 }
