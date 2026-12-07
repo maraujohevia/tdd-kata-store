@@ -13,11 +13,13 @@ import org.kata.store.repository.UserRepository;
  * Pista: recibe el UserRepository por constructor. Así, en el test, puedes pasarle un mock.
  */
 public class UserService {
-    private UserRepository userRespository;
+    private UserRepository userRepository;
 
     public UserService(UserRepository userRepository){
-        this.userRespository = userRepository;
+        this.userRepository = userRepository;
     }
 
-    public void saveNewUser(User user){}
+    public void saveNewUser(User user){
+        userRepository.save(user);
+    }
 }
