@@ -18,11 +18,13 @@ public class Order {
     private int id;
     private int userId;
     private double price;
+    private OrderStatus status = null;
 
     public Order (int id, int userId, double price){
         this.id = id;
         this.userId = userId;
         this.price = price;
+        status = OrderStatus.DRAFT;
     }
 
     public int getId(){
@@ -38,7 +40,7 @@ public class Order {
     }
 
     public OrderStatus getStatus(){
-        return null;
+        return status;
     }
 
 }
