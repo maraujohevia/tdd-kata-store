@@ -1,8 +1,15 @@
 package org.kata.store.domain;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.util.stream.Stream;
 
 /*
  * TODO: Tests unitarios de User.
@@ -31,83 +38,45 @@ class UserTest {
         assertEquals("Perez", surname);  
     }
 
-    @Test
-    void shouldRejectEmptyName(){
-        //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, "", "Perez") );
+
+    static Stream<Arguments> invalidFields(){
+        return Stream.of(
+            Arguments.of(null, "NULL"),
+            Arguments.of("", "empty"),
+            Arguments.of(" ", "blank")
+        );
     }
 
-    @Test
-    void shouldRejectBlankName(){
+    @ParameterizedTest
+    @MethodSource("invalidFields")
+    void shouldRejectInvalidName(String name){
         //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, " ", "Perez") );
-    }
-
-    @Test
-    void shouldExplainNameCannotBeEmpty(){
-        //Act and Assert
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "", "Perez") );
-        assertEquals("User creation: Name field cannot be empty", exception.getMessage());
-    }
-
-    @Test
-    void shouldExplainNameCannotBeBlank(){
-        //Act and Assert
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, " ", "Perez") );
-        assertEquals("User creation: Name field cannot be blank", exception.getMessage());
+        assertThrows(IllegalArgumentException.class, () -> new User(1, name, "Perez") );
     }
 
 
-    @Test
-    void shouldRejectNullName(){
+    @ParameterizedTest
+    @MethodSource("invalidFields")
+    void shouldExplainInvalidName(String name, String reason){
         //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, null, "Perez") );
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, name, "Perez") );
+        assertEquals("User creation: Name field cannot be " + reason, exception.getMessage());
     }
 
-    @Test
-    void shouldExplainNameCannotBeNull(){
+
+    @ParameterizedTest 
+    @MethodSource("invalidFields")
+    void shouldRejectInvalidSurnames(String surname){
         //Act and Assert
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, null, "Perez") );
-        assertEquals("User creation: Name field cannot be NULL", exception.getMessage());
+        assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", surname) );
     }
 
-    @Test
-    void shouldRejectEmptySurname(){
+    @ParameterizedTest
+    @MethodSource("invalidFields")
+    void shouldExplainInvalidSurname(String surname, String reason){
         //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", "") );
-    }
-
-    @Test
-    void shouldRejectBlankSurname(){
-        //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", " ") );
-    }
-
-    @Test
-    void shouldExplainSurnameCannotBeEmpty(){
-        //Act and Assert
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", "") );
-        assertEquals("User creation: Surname field cannot be empty", exception.getMessage());
-    }
-
-    @Test
-    void shouldExplainSurnameCannotBeBlank(){
-        //Act and Assert
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", " ") );
-        assertEquals("User creation: Surname field cannot be blank", exception.getMessage());
-    }
-
-    @Test
-    void shouldRejectNullSurname(){
-        //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", null) );
-    }
-
-    @Test
-    void shouldExplainSurnameCannotBeNull(){
-        //Act and Assert
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", null) );
-        assertEquals("User creation: Surname field cannot be NULL", exception.getMessage());
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", surname) );
+        assertEquals("User creation: Surname field cannot be " + reason, exception.getMessage());
     }
 
 
