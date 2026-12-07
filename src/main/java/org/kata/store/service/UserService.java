@@ -1,7 +1,10 @@
 package org.kata.store.service;
 
+import org.kata.store.domain.User;
+import org.kata.store.repository.UserRepository;
+
 /*
- * TODO: Alta de usuarios.
+ * Alta de usuarios.
  *
  * Requisitos (escribe primero el test de cada uno):
  *   - Se puede dar de alta un usuario con id, nombre y apellidos.
@@ -10,4 +13,11 @@ package org.kata.store.service;
  * Pista: recibe el UserRepository por constructor. Así, en el test, puedes pasarle un mock.
  */
 public class UserService {
+    private UserRepository userRespository;
+
+    public UserService(UserRepository userRepository){
+        this.userRespository = userRepository;
+    }
+
+    public void saveNewUser(User user){}
 }
