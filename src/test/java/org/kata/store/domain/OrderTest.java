@@ -1,7 +1,8 @@
 package org.kata.store.domain;
 
-import org.junit.jupiter.api.Test; 
+import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 
@@ -61,7 +62,46 @@ class OrderTest {
         
         //Assert
         assertEquals(OrderStatus.PROCESSED, order.getStatus());
+    }
 
+    @Test
+    void shouldMoveFromProcessedToDispatched(){
+        //Arrange
+        Order order = new Order(20,1,10.0);
+        order.advanceStatus(); //Move to Processed
+        
+        //Act
+        order.advanceStatus(); //Move to Dispatched
+        
+        //Assert
+        assertEquals(OrderStatus.DISPATCHED, order.getStatus());
+    }
+
+    @Test
+    void shouldMoveFromDispatchedToDelivered(){
+        //Arrange
+        Order order = new Order(20,1,10.0);
+        order.advanceStatus(); //Move to Processed
+        order.advanceStatus(); //Move to Dispatched
+        
+        //Act
+        order.advanceStatus(); //Move to Delivered
+        
+        //Assert
+        assertEquals(OrderStatus.DELIVERED, order.getStatus());
+    }
+
+    @Test 
+    void shouldNotChangeStatusWhenDelivered(){
+        //Arrange
+         //  DRAFT -> PROCESSED -> DISPATCHED -> DELIVERED
+        Order order = new Order(20,1,10.0);
+        order.advanceStatus(); //Move to Processed
+        order.advanceStatus(); //Move to Dispatched
+        order.advanceStatus(); //Move to Delivered
+
+        //Act + Assert
+        assertThrows(IllegalStateException.class, ()->order.advanceStatus());
     }
 
 }
