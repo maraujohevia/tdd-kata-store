@@ -49,26 +49,10 @@ class UserTest {
 
     @ParameterizedTest
     @MethodSource("invalidFields")
-    void shouldRejectInvalidName(String name){
-        //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, name, "Perez") );
-    }
-
-
-    @ParameterizedTest
-    @MethodSource("invalidFields")
     void shouldExplainInvalidName(String name, String reason){
         //Act and Assert
         Exception exception = assertThrows(IllegalArgumentException.class, () -> new User(1, name, "Perez") );
         assertEquals("User creation: Name field cannot be " + reason, exception.getMessage());
-    }
-
-
-    @ParameterizedTest 
-    @MethodSource("invalidFields")
-    void shouldRejectInvalidSurnames(String surname){
-        //Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> new User(1, "Pepe", surname) );
     }
 
     @ParameterizedTest
