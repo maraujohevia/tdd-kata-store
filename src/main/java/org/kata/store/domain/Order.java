@@ -24,7 +24,7 @@ public class Order {
         this.id = id;
         this.userId = userId;
         this.price = price;
-        status = OrderStatus.DRAFT;
+        this.status = OrderStatus.DRAFT;
     }
 
     public int getId(){
@@ -44,18 +44,7 @@ public class Order {
     }
 
     public void advanceStatus(){
-        if(status == OrderStatus.DELIVERED ){
-            throw new IllegalStateException();
-        }        
-        else if(status == OrderStatus.DRAFT){
-            status = OrderStatus.PROCESSED;
-        }
-        else if(status == OrderStatus.PROCESSED){
-            status = OrderStatus.DISPATCHED;
-        }
-        else if(status == OrderStatus.DISPATCHED){
-            status = OrderStatus.DELIVERED;
-        }
+       status = status.next();
     }
 
 }
