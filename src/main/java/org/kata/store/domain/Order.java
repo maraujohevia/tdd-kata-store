@@ -22,7 +22,7 @@ public class Order {
 
     public Order (int id, int userId, double price){
         if(price <= 0.0){
-            throw new IllegalArgumentException("Price must be greater than zero");
+            throw new IllegalArgumentException("Order creation: Price must be greater than 0, but " + price + " was provided.");
         }
         this.id = id;
         this.userId = userId;
