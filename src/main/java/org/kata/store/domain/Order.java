@@ -44,8 +44,17 @@ public class Order {
     }
 
     public void advanceStatus(){
-        if(status == OrderStatus.DRAFT){
+        if(status == OrderStatus.DELIVERED ){
+            throw new IllegalStateException();
+        }        
+        else if(status == OrderStatus.DRAFT){
             status = OrderStatus.PROCESSED;
+        }
+        else if(status == OrderStatus.PROCESSED){
+            status = OrderStatus.DISPATCHED;
+        }
+        else if(status == OrderStatus.DISPATCHED){
+            status = OrderStatus.DELIVERED;
         }
     }
 
