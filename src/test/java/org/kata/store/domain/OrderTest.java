@@ -1,6 +1,7 @@
 package org.kata.store.domain;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -9,8 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 
+
+
 /*
- * TODO: Tests unitarios de Order y de su flujo de estados.
+ * Tests unitarios de Order y de su flujo de estados.
  *
  * Empieza aquí: es la parte sin dependencias, la más fácil para arrancar el ciclo Red -> Green -> Refactor.
  *
@@ -26,12 +29,16 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
  *   - Haz un commit en rojo, otro en verde y otro tras refactorizar.
  */
 class OrderTest {
+    private Order order;
+
+    @BeforeEach
+    void createOrder(){
+        //Arrange
+        order = new Order(20,1,10.0);
+    }
 
     @Test
     void shouldCreateOrderWithIdUserIdAndPrice(){
-        //Arrange
-        Order order = new Order(20,1,10.0);
-
         //Act
         int id = order.getId();
         int userId = order.getUserId();
@@ -45,9 +52,6 @@ class OrderTest {
 
     @Test
     void shouldStartInDraftStatus(){
-        //Arrange
-        Order order = new Order(20,1,10.0);
-
         //Act
         OrderStatus orderStatus = order.getStatus();
         
@@ -57,9 +61,6 @@ class OrderTest {
 
     @Test
     void shouldMoveFromDraftToProcessed(){
-        //Arrange
-        Order order = new Order(20,1,10.0);
-
         //Act
         order.advanceStatus();
         
@@ -70,7 +71,6 @@ class OrderTest {
     @Test
     void shouldMoveFromProcessedToDispatched(){
         //Arrange
-        Order order = new Order(20,1,10.0);
         order.advanceStatus(); //Move to Processed
         
         //Act
@@ -83,7 +83,6 @@ class OrderTest {
     @Test
     void shouldMoveFromDispatchedToDelivered(){
         //Arrange
-        Order order = new Order(20,1,10.0);
         order.advanceStatus(); //Move to Processed
         order.advanceStatus(); //Move to Dispatched
         
@@ -98,7 +97,6 @@ class OrderTest {
     void shouldNotChangeStatusWhenDelivered(){
         //Arrange
          //  DRAFT -> PROCESSED -> DISPATCHED -> DELIVERED
-        Order order = new Order(20,1,10.0);
         order.advanceStatus(); //Move to Processed
         order.advanceStatus(); //Move to Dispatched
         order.advanceStatus(); //Move to Delivered

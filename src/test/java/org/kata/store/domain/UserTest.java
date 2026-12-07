@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.util.stream.Stream;
 
 /*
- * TODO: Tests unitarios de User.
+ * Tests unitarios de User.
  *
  * Ideas de tests:
  *   - shouldCreateUserWithIdNameAndSurname
