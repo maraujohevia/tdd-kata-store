@@ -43,6 +43,10 @@ public class Order {
         return status;
     }
 
-    public void advanceStatus(){}
+    public void advanceStatus(){
+        if(status == OrderStatus.DRAFT){
+            status = OrderStatus.PROCESSED;
+        }
+    }
 
 }
