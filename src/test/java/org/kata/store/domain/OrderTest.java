@@ -39,5 +39,17 @@ class OrderTest {
         assertEquals(10.0, price);  
     }
 
+    @Test
+    void shouldStartInDraftStatus(){
+        //Arrange
+        Order order = new Order(20,1,10.0);
+
+        //Act
+        OrderStatus orderStatus = order.getStatus();
+        
+        //Assert
+        assertEquals(OrderStatus.DRAFT, orderStatus);
+    }
+
 
 }

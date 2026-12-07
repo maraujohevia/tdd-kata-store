@@ -37,4 +37,8 @@ public class Order {
         return price;
     }
 
+    public OrderStatus getStatus(){
+        return null;
+    }
+
 }
