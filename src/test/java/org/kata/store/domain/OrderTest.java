@@ -114,6 +114,13 @@ class OrderTest {
         assertThrows(IllegalArgumentException.class, () -> new Order(20,1, price));
     }
 
-
+    @ParameterizedTest(name = "{0} is not a valid price")
+    @ValueSource(doubles = {0.0, -1.0, -0.5})
+    void shouldExplainInvalidPrice(double price){
+        //Act
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> new Order(20,1, price));
+        //Assert
+        assertEquals("Order creation: Price must be greater than 0, but " + price + " was provided.", exception.getMessage());        
+    }
 
 }
