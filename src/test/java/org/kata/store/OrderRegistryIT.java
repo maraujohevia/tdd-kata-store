@@ -69,6 +69,22 @@ class OrderRegistryIT {
 
         //Assert
         assertNull(orderRepository.findById(200));
-    }       
+    }
+    
+    @Test
+    void shouldRejectOrderWithInvalidPrice(){
+        //Arrange
+        UserRepository userRepository = new InMemoryUserRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();  
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        UserService userService = new UserService(userRepository);
+        userService.saveNewUser(new User(1, "Pepe", "Perez"));
+
+        //Act
+        assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 0.0));
+
+        //Assert
+        assertNull(orderRepository.findById(200));
+    }
 
 }
