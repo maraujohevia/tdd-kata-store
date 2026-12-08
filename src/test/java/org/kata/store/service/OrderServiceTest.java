@@ -117,4 +117,18 @@ class OrderServiceTest {
         assertEquals(OrderStatus.PROCESSED, order.getStatus());
     }
 
+    @Test 
+    void shouldSaveOrderAfterAdvancingStatus(){
+        //Arrange
+        Order order = new Order(200, 1, 10.0);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        when(orderRepository.findById(200)).thenReturn(order);
+
+        //Act
+        orderService.advanceOrderStatus(200);
+
+        //Assert
+        verify(orderRepository).save(order);
+    }
+
 }
