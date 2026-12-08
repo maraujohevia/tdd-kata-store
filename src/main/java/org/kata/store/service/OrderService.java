@@ -29,7 +29,7 @@ public class OrderService {
 
     public void createOrder(int id, int userId, double price){
         if(!userRepository.existsById(userId)){
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Create order: User with id "+ userId +" does not exist");
         }
         orderRepository.save(new Order(id, userId, price));
     }
