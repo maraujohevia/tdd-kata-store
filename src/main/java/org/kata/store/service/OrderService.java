@@ -26,6 +26,10 @@ public class OrderService {
         this.orderRepository = orderRepository;
     }
 
-    public void createOrder(int id, int userId, double price){}
-    
+    public void createOrder(int id, int userId, double price){
+        if(!userRepository.existsById(userId)){
+            throw new IllegalArgumentException();
+        }
+    }
+
 }
