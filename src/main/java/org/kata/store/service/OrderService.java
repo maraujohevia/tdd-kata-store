@@ -1,5 +1,6 @@
 package org.kata.store.service;
 
+import org.kata.store.domain.Order;
 import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 
@@ -30,6 +31,7 @@ public class OrderService {
         if(!userRepository.existsById(userId)){
             throw new IllegalArgumentException();
         }
+        orderRepository.save(new Order(id, userId, price));
     }
 
 }
