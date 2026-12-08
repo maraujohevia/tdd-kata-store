@@ -34,6 +34,9 @@ public class OrderService {
         orderRepository.save(new Order(id, userId, price));
     }
 
-    public void advanceOrderStatus(int id){}
+    public void advanceOrderStatus(int id){
+        Order order = orderRepository.findById(id);
+        order.advanceStatus();
+    }
 
 }
