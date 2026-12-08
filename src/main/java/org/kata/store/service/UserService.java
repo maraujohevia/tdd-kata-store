@@ -21,7 +21,7 @@ public class UserService {
 
     public void saveNewUser(User user){
         if(userRepository.existsById(user.getId())){
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("Save user: A user with id " + user.getId() +" already exists");
         }
         userRepository.save(user);
     }
