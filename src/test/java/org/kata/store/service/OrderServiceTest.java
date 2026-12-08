@@ -131,4 +131,18 @@ class OrderServiceTest {
         verify(orderRepository).save(order);
     }
 
+    @Test
+    void shouldRejectInvalidStatusTransition(){
+        //Arrange
+        Order order = new Order(200, 1, 10.0);
+        order.advanceStatus();
+        order.advanceStatus();
+        order.advanceStatus();   // It is now in delivered
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        when(orderRepository.findById(200)).thenReturn(order);
+
+        //Act + Assert
+        assertThrows(IllegalStateException.class, () -> orderService.advanceOrderStatus(200));
+    }
+
 }
