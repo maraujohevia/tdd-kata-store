@@ -11,6 +11,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.kata.store.domain.Order;
+import org.kata.store.domain.OrderStatus;
 import org.kata.store.repository.OrderRepository;
 import org.kata.store.repository.UserRepository;
 
@@ -99,6 +101,20 @@ class OrderServiceTest {
         
         //Act + Assert
         assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 0.0));
+    }
+
+    @Test
+    void shouldAdvanceOrderToNextStatus(){
+        //Arrange
+        Order order = new Order(200, 1, 10.0);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        when(orderRepository.findById(200)).thenReturn(order);
+
+        //Act
+        orderService.advanceOrderStatus(200);
+
+        //Assert
+        assertEquals(OrderStatus.PROCESSED, order.getStatus());
     }
 
 }
