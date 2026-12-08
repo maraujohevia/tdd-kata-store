@@ -3,6 +3,7 @@ package org.kata.store.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.kata.store.domain.User;
@@ -11,6 +12,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.any;
 
 /*
  * Tests unitarios de UserService con Mockito.
@@ -32,12 +35,18 @@ class UserServiceTest {
     @Mock 
     private UserRepository userRepository;
 
+    private UserService userService;
+    private User user;
+
+    @BeforeEach
+    void createServiceAndUser(){
+        //Arrange
+        userService = new UserService(userRepository);
+        user = new User(1, "Juan", "Alvarez");
+    }
+
     @Test
     void shouldSaveNewUser(){
-        //Arrange
-        UserService userService = new UserService(userRepository);
-        User user = new User(1, "Juan", "Alvarez");
-
         //Act
         userService.saveNewUser(user);
 
@@ -47,9 +56,7 @@ class UserServiceTest {
 
     @Test
     void shouldRejectUserWithDuplicatedId(){
-         //Arrange
-        UserService userService = new UserService(userRepository);
-        User user = new User(1, "Juan", "Alvarez");
+        //Arrange
         when(userRepository.existsById(1)).thenReturn(true);
 
         //Act + Assert
@@ -58,9 +65,7 @@ class UserServiceTest {
 
     @Test
     void shouldExplainRejectionDueToDuplicatedId(){
-         //Arrange
-        UserService userService = new UserService(userRepository);
-        User user = new User(1, "Juan", "Alvarez");
+        //Arrange
         when(userRepository.existsById(1)).thenReturn(true);
 
         //Act
@@ -68,6 +73,18 @@ class UserServiceTest {
 
         //Assert
         assertEquals("Save user: A user with id " + user.getId() +" already exists", exception.getMessage());
+    }
+
+    @Test
+    void shouldNotSaveUserWithDuplicatedId(){
+        //Arrange
+        when(userRepository.existsById(1)).thenReturn(true);
+
+        //Act
+        assertThrows(IllegalArgumentException.class, () -> userService.saveNewUser(user));
+
+        //Assert
+        verify(userRepository, never()).save(any());
     }
 
 }
