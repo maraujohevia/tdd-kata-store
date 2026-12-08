@@ -1,10 +1,12 @@
 package org.kata.store;
 
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
+import org.kata.store.domain.OrderStatus;
 import org.kata.store.domain.User;
 import org.kata.store.repository.InMemoryOrderRepository;
 import org.kata.store.repository.InMemoryUserRepository;
@@ -85,6 +87,24 @@ class OrderRegistryIT {
 
         //Assert
         assertNull(orderRepository.findById(200));
+    }
+
+    @Test
+    void shouldAdvanceOrderToNextStatus(){
+        //Arrange
+        UserRepository userRepository = new InMemoryUserRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();  
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        UserService userService = new UserService(userRepository);
+        userService.saveNewUser(new User(1, "Pepe", "Perez"));
+
+        orderService.createOrder(200, 1, 10.0);
+
+        //Act
+        orderService.advanceOrderStatus(200);
+
+        //Assert
+        assertEquals(OrderStatus.PROCESSED, orderRepository.findById(200).getStatus());
     }
 
 }
