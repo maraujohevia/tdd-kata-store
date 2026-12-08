@@ -91,4 +91,14 @@ class OrderServiceTest {
 
     }       
 
+    @Test
+    void shouldRejectOrderWithInvalidPrice(){
+        //Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        when(userRepository.existsById(1)).thenReturn(true);
+        
+        //Act + Assert
+        assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 0.0));
+    }
+
 }
