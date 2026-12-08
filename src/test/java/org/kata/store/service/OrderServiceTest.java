@@ -7,6 +7,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -42,10 +43,16 @@ class OrderServiceTest {
     @Mock 
     private OrderRepository orderRepository;
 
+    private OrderService orderService;
+
+    @BeforeEach
+    void createOrderService(){
+        orderService = new OrderService(userRepository, orderRepository);
+    }
+
     @Test
     void shouldCreateOrderForExistingUser(){
         //Arrange
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(userRepository.existsById(1)).thenReturn(true);
 
         //Act
@@ -59,7 +66,6 @@ class OrderServiceTest {
     @Test
     void shouldRejectOrderForUnknownUser(){
         //Arrange
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(userRepository.existsById(1)).thenReturn(false);
         
         //Act + Assert
@@ -69,7 +75,6 @@ class OrderServiceTest {
     @Test
     void shouldExplainUnknownUser(){
          //Arrange
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(userRepository.existsById(1)).thenReturn(false);
         
         //Act
@@ -82,7 +87,6 @@ class OrderServiceTest {
     @Test
     void shouldNotSaveOrderWhenUserDoesNotExist(){
         //Arrange
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(userRepository.existsById(1)).thenReturn(false);
 
         //Act
@@ -96,7 +100,6 @@ class OrderServiceTest {
     @Test
     void shouldRejectOrderWithInvalidPrice(){
         //Arrange
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(userRepository.existsById(1)).thenReturn(true);
         
         //Act + Assert
@@ -107,7 +110,6 @@ class OrderServiceTest {
     void shouldAdvanceOrderToNextStatus(){
         //Arrange
         Order order = new Order(200, 1, 10.0);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(orderRepository.findById(200)).thenReturn(order);
 
         //Act
@@ -121,7 +123,6 @@ class OrderServiceTest {
     void shouldSaveOrderAfterAdvancingStatus(){
         //Arrange
         Order order = new Order(200, 1, 10.0);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(orderRepository.findById(200)).thenReturn(order);
 
         //Act
@@ -138,7 +139,6 @@ class OrderServiceTest {
         order.advanceStatus();
         order.advanceStatus();
         order.advanceStatus();   // It is now in delivered
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         when(orderRepository.findById(200)).thenReturn(order);
 
         //Act + Assert
