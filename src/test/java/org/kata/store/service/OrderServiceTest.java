@@ -1,6 +1,8 @@
 package org.kata.store.service;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
@@ -36,7 +38,20 @@ class OrderServiceTest {
     @Mock 
     private OrderRepository orderRepository;
 
-    
+    @Test
+    void shouldCreateOrderForExistingUser(){
+        //Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        when(userRepository.existsById(1)).thenReturn(true);
+
+        //Act
+        orderService.createOrder(200, 1, 10.0);
+
+        //Assert
+        verify(orderRepository).save(any());
+    }
+
+
     @Test
     void shouldRejectOrderForUnknownUser(){
         //Arrange
