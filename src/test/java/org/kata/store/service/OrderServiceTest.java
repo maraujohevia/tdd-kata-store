@@ -1,7 +1,17 @@
 package org.kata.store.service;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.kata.store.repository.OrderRepository;
+import org.kata.store.repository.UserRepository;
+
 /*
- * TODO: Tests unitarios de OrderService con Mockito.
+ * Tests unitarios de OrderService con Mockito.
  *
  * UserRepository y OrderRepository son dependencias: se sustituyen por dobles de prueba.
  *
@@ -17,5 +27,24 @@ package org.kata.store.service;
  *   - Stub: la dependencia devuelve un valor fijo y compruebas el resultado (estado).
  *   - Mock: compruebas con verify que el servicio llamó a la dependencia (comportamiento).
  */
+@ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
+    
+    @Mock
+    private UserRepository userRepository;
+
+    @Mock 
+    private OrderRepository orderRepository;
+
+    
+    @Test
+    void shouldRejectOrderForUnknownUser(){
+        //Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        when(userRepository.existsById(1)).thenReturn(false);
+        
+        //Act + Assert
+        assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 10.0));
+    }
+
 }
