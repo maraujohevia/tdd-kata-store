@@ -16,5 +16,6 @@ public interface UserRepository {
 
     void save(User user);
     
+    boolean existsById(int id);
 
 }
