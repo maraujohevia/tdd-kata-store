@@ -2,6 +2,7 @@ package org.kata.store;
 
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 import org.kata.store.domain.User;
@@ -43,6 +44,17 @@ class OrderRegistryIT {
 
         //Assert
         assertNotNull(orderRepository.findById(200));
+    }
+
+    @Test
+    void shouldRejectOrderForUnknownUser(){
+        //Arrange
+        UserRepository userRepository = new InMemoryUserRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        //Act + Assert
+        assertThrows(IllegalArgumentException.class, () -> orderService.createOrder(200, 1, 10.0));
     }
 
 }
