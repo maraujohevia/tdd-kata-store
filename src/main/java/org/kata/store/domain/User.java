@@ -14,6 +14,8 @@ public class User {
     private String name;
     private String surname;
 
+    private static final String USER_CREATION_ERROR_PREFIX  = "User creation: ";
+
     public User(int id, String name, String surname){
         validateRequiredField(name, "Name");
         validateRequiredField(surname, "Surname");
@@ -37,13 +39,13 @@ public class User {
 
     private static void validateRequiredField(String value, String fieldName){
         if(value == null){
-            throw new IllegalArgumentException("User creation: " + fieldName +" field cannot be NULL");
+            throw new IllegalArgumentException(USER_CREATION_ERROR_PREFIX + fieldName +" field cannot be NULL");
         }
         if(value.isEmpty()){
-            throw new IllegalArgumentException("User creation: " + fieldName + " field cannot be empty");
+            throw new IllegalArgumentException(USER_CREATION_ERROR_PREFIX + fieldName + " field cannot be empty");
         }
         if(value.isBlank()){
-            throw new IllegalArgumentException("User creation: " + fieldName + " field cannot be blank");
+            throw new IllegalArgumentException(USER_CREATION_ERROR_PREFIX  + fieldName + " field cannot be blank");
         }
     }
 
