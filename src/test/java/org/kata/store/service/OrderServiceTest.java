@@ -1,5 +1,6 @@
 package org.kata.store.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -60,6 +61,19 @@ class OrderServiceTest {
         
         //Act + Assert
         assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 10.0));
+    }
+
+    @Test
+    void shouldExplainUnknownUser(){
+         //Arrange
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        when(userRepository.existsById(1)).thenReturn(false);
+        
+        //Act
+        Exception exception = assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 10.0));
+
+        //Assert
+        assertEquals("Create order: User with id "+ 1 +" does not exist", exception.getMessage());
     }
 
 }
