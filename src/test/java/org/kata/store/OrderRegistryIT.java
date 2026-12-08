@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.kata.store.domain.OrderStatus;
 import org.kata.store.domain.User;
@@ -31,14 +32,23 @@ import org.kata.store.service.UserService;
  * Las clases que terminan en IT las ejecuta maven-failsafe-plugin con `mvn verify`, no con `mvn test`.
  */
 class OrderRegistryIT {
+    
+    private UserRepository userRepository;
+    private OrderRepository orderRepository;  
+    private UserService userService;
+    private OrderService orderService;
+
+    @BeforeEach 
+    void createRepositoriesAndServices(){
+        userRepository = new InMemoryUserRepository();
+        orderRepository = new InMemoryOrderRepository();  
+        userService = new UserService(userRepository);
+        orderService = new OrderService(userRepository, orderRepository);
+    }
 
     @Test
     void shouldCreateOrderForExistingUser(){
         //Arrange
-        UserRepository userRepository = new InMemoryUserRepository();
-        OrderRepository orderRepository = new InMemoryOrderRepository();  
-        UserService userService = new UserService(userRepository);
-        OrderService orderService = new OrderService(userRepository, orderRepository);
         userService.saveNewUser(new User(1, "Pepe", "Perez"));
 
         //Act
@@ -50,22 +60,12 @@ class OrderRegistryIT {
 
     @Test
     void shouldRejectOrderForUnknownUser(){
-        //Arrange
-        UserRepository userRepository = new InMemoryUserRepository();
-        OrderRepository orderRepository = new InMemoryOrderRepository();
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         //Act + Assert
         assertThrows(IllegalArgumentException.class, () -> orderService.createOrder(200, 1, 10.0));
     }
 
     @Test
     void shouldNotSaveOrderWhenUserDoesNotExist(){
-        //Arrange
-        UserRepository userRepository = new InMemoryUserRepository();
-        OrderRepository orderRepository = new InMemoryOrderRepository();  
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-
         //Act
         assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 10.0));
 
@@ -76,10 +76,6 @@ class OrderRegistryIT {
     @Test
     void shouldRejectOrderWithInvalidPrice(){
         //Arrange
-        UserRepository userRepository = new InMemoryUserRepository();
-        OrderRepository orderRepository = new InMemoryOrderRepository();  
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-        UserService userService = new UserService(userRepository);
         userService.saveNewUser(new User(1, "Pepe", "Perez"));
 
         //Act
@@ -92,12 +88,7 @@ class OrderRegistryIT {
     @Test
     void shouldAdvanceOrderToNextStatus(){
         //Arrange
-        UserRepository userRepository = new InMemoryUserRepository();
-        OrderRepository orderRepository = new InMemoryOrderRepository();  
-        OrderService orderService = new OrderService(userRepository, orderRepository);
-        UserService userService = new UserService(userRepository);
         userService.saveNewUser(new User(1, "Pepe", "Perez"));
-
         orderService.createOrder(200, 1, 10.0);
 
         //Act
@@ -107,4 +98,16 @@ class OrderRegistryIT {
         assertEquals(OrderStatus.PROCESSED, orderRepository.findById(200).getStatus());
     }
 
+    @Test
+    void shouldRejectInvalidStatusTransition(){
+        //Arrange
+        userService.saveNewUser(new User(1, "Pepe", "Perez"));
+        orderService.createOrder(200, 1, 10.0);
+        orderService.advanceOrderStatus(200);
+        orderService.advanceOrderStatus(200);
+        orderService.advanceOrderStatus(200);   // ya está en DELIVERED
+
+        //Act + Assert
+        assertThrows(IllegalStateException.class, () -> orderService.advanceOrderStatus(200));
+    }
 }
