@@ -1,6 +1,6 @@
 package org.kata.store;
 
-
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -56,5 +56,19 @@ class OrderRegistryIT {
         //Act + Assert
         assertThrows(IllegalArgumentException.class, () -> orderService.createOrder(200, 1, 10.0));
     }
+
+    @Test
+    void shouldNotSaveOrderWhenUserDoesNotExist(){
+        //Arrange
+        UserRepository userRepository = new InMemoryUserRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();  
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+
+        //Act
+        assertThrows(IllegalArgumentException.class, ()->orderService.createOrder(200, 1, 10.0));
+
+        //Assert
+        assertNull(orderRepository.findById(200));
+    }       
 
 }
