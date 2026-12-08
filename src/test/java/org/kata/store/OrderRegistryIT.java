@@ -1,7 +1,19 @@
 package org.kata.store;
 
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+import org.junit.jupiter.api.Test;
+import org.kata.store.domain.User;
+import org.kata.store.repository.InMemoryOrderRepository;
+import org.kata.store.repository.InMemoryUserRepository;
+import org.kata.store.repository.OrderRepository;
+import org.kata.store.repository.UserRepository;
+import org.kata.store.service.OrderService;
+import org.kata.store.service.UserService;
+
 /*
- * TODO: Prueba de integración (repositorio en memoria obligatorio, TestContainers opcional).
+ * Prueba de integración (repositorio en memoria obligatorio, TestContainers opcional).
  *
  * A diferencia de los tests unitarios, aquí NO se usan mocks: se conectan las piezas reales
  * (servicios + repositorios) y se prueba un flujo completo. Por ejemplo:
@@ -16,4 +28,21 @@ package org.kata.store;
  * Las clases que terminan en IT las ejecuta maven-failsafe-plugin con `mvn verify`, no con `mvn test`.
  */
 class OrderRegistryIT {
+
+    @Test
+    void shouldCreateOrderForExistingUser(){
+        //Arrange
+        UserRepository userRepository = new InMemoryUserRepository();
+        OrderRepository orderRepository = new InMemoryOrderRepository();  
+        UserService userService = new UserService(userRepository);
+        OrderService orderService = new OrderService(userRepository, orderRepository);
+        userService.saveNewUser(new User(1, "Pepe", "Perez"));
+
+        //Act
+        orderService.createOrder(200, 1, 10.0);
+
+        //Assert
+        assertNotNull(orderRepository.findById(200));
+    }
+
 }
