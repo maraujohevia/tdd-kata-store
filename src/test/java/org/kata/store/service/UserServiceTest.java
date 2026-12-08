@@ -1,5 +1,6 @@
 package org.kata.store.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
@@ -53,6 +54,20 @@ class UserServiceTest {
 
         //Act + Assert
         assertThrows(IllegalArgumentException.class, () -> userService.saveNewUser(user));
+    }
+
+    @Test
+    void shouldExplainRejectionDueToDuplicatedId(){
+         //Arrange
+        UserService userService = new UserService(userRepository);
+        User user = new User(1, "Juan", "Alvarez");
+        when(userRepository.existsById(1)).thenReturn(true);
+
+        //Act
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> userService.saveNewUser(user));
+
+        //Assert
+        assertEquals("Save user: A user with id " + user.getId() +" already exists", exception.getMessage());
     }
 
 }
